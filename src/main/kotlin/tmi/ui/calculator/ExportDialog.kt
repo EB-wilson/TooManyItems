@@ -229,7 +229,7 @@ class ExportDialog: BaseDialog("", Consts.transparentBack) {
         (chunkedBuffer.imageHeight*factor).toInt(),
       )
       previewBuffer.begin(Color.clear)
-      chunkedBuffer.blit()
+      chunkedBuffer.blit(previewBuffer)
       previewBuffer.end()
 
       val texture = previewBuffer.texture
