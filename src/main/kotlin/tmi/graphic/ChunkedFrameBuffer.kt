@@ -7,7 +7,6 @@ import arc.graphics.gl.FrameBuffer
 import arc.graphics.gl.GLFrameBuffer
 import arc.graphics.gl.Shader
 import arc.util.ScreenUtils
-import universe.util.reflect.accessField
 import kotlin.math.ceil
 
 class ChunkedFrameBuffer(
@@ -18,7 +17,6 @@ class ChunkedFrameBuffer(
   val hasStencil: Boolean = false,
 ) {
   companion object {
-    private val currentBuffer: GLFrameBuffer<*>? by GLFrameBuffer::class.accessField("currentBoundFramebuffer")
     private val defaultBlitShader by lazy {
       Shader(
         """
@@ -103,9 +101,8 @@ class ChunkedFrameBuffer(
     }
   }
 
-  fun blit(shader: Shader = defaultBlitShader) {
+  fun blit(target: GLFrameBuffer<*>? = null, shader: Shader = defaultBlitShader) {
     Core.gl30?.also { gl ->
-      val target = currentBuffer
       eachChunk { chunk ->
         chunk.apply { gl.copyToBuffer(target) }
       }
